@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moja biblioteka</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="bg-light">
+  <div class="container my-5">
+    <h1 class="text-center mb-4">📚 Moja biblioteka</h1>
+
+    <form id="formaKnjiga" class="card p-3 mb-4 shadow-sm">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="nazivKnjige" class="form-label">Naziv knjige</label>
+          <input type="text" id="nazivKnjige" class="form-control" placeholder="npr. Na Drini ćuprija" required>
+        </div>
+        <div class="col-md-6">
+          <label for="autorKnjige" class="form-label">Autor</label>
+          <input type="text" id="autorKnjige" class="form-control" placeholder="npr. Ivo Andrić" required>
+        </div>
+      </div>
+      <div class="text-end mt-3">
+        <button type="submit" class="btn btn-primary">Dodaj knjigu</button>
+      </div>
+    </form>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Lista knjiga</h5>
+        <table class="table table-striped mt-3" id="tabelaKnjiga">
+          <thead class="table-dark">
+            <tr>
+              <th>Naziv knjige</th>
+              <th>Autor</th>
+              <th>Akcija</th>
+            </tr>
+          </thead>
+          <tbody id="tijeloTabele"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

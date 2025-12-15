@@ -1,7 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
 
-// Firebase konfiguracija (isto kao tvoja)
 const firebaseConfig = {
   apiKey: "AIzaSyBxA_Xkj-U5XNcAiWQ2ESq1w8cTjdvV6WQ",
   authDomain: "naida1.firebaseapp.com",
@@ -12,17 +11,16 @@ const firebaseConfig = {
   appId: "1:570892333690:web:199d9e4213ef3682f2c1c3"
 };
 
-// Inicijalizacija Firebase-a
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// DOM elementi
+
 const formaKnjiga = document.getElementById('formaKnjiga');
 const nazivKnjige = document.getElementById('nazivKnjige');
 const autorKnjige = document.getElementById('autorKnjige');
 const tijeloTabele = document.getElementById('tijeloTabele');
 
-// Dodavanje knjige
+
 formaKnjiga.addEventListener('submit', (e) => {
   e.preventDefault();
 
@@ -31,13 +29,12 @@ formaKnjiga.addEventListener('submit', (e) => {
 
   if (naziv === '' || autor === '') return;
 
-  // Spremi u Firebase
   push(ref(db, 'knjige'), { naziv, autor });
 
   formaKnjiga.reset();
 });
 
-// Prikaz knjiga iz Firebase baze
+
 onValue(ref(db, 'knjige'), (snapshot) => {
   tijeloTabele.innerHTML = '';
 
@@ -58,3 +55,4 @@ onValue(ref(db, 'knjige'), (snapshot) => {
     tijeloTabele.appendChild(red);
   });
 });
+
